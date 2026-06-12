@@ -1,0 +1,1609 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DVI Uganda x Arsenal - The TOUR Flagship Production Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-ink: #07090f;
+  --bg-deep: #111625;
+  --bg-card: rgba(27, 20, 30, 0.72);
+  --bg-card-soft: rgba(40, 24, 34, 0.56);
+  --line: rgba(255, 233, 187, 0.2);
+  --line-strong: rgba(156, 130, 74, 0.5);
+  --text-main: #fff8f1;
+  --text-muted: rgba(255, 248, 241, 0.78);
+  --text-soft: rgba(255, 248, 241, 0.58);
+
+  --arsenal-red: #ef0107;
+  --arsenal-red-deep: #8e0c12;
+  --arsenal-gold: #9c824a;
+  --arsenal-claret: #5a2432;
+  --arsenal-warm: #d3b26d;
+  --electric-cyan: #f0cf8b;
+
+  --brand-gradient: linear-gradient(115deg, #ef0107 0%, #ff5a42 34%, #9c824a 72%, #f0cf8b 100%);
+  --hero-gradient: radial-gradient(circle at 20% 18%, rgba(239, 1, 7, 0.3), transparent 44%),
+                   radial-gradient(circle at 84% 14%, rgba(156, 130, 74, 0.3), transparent 46%),
+                   radial-gradient(circle at 56% 88%, rgba(255, 95, 74, 0.22), transparent 42%);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-accent: "Space Grotesk", sans-serif;
+
+  --pad: clamp(24px, 6vw, 86px);
+  --radius-card: 20px;
+  --radius-lg: 34px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (pointer: fine) {
+  body, a, button, .slide-dot {
+    cursor: none;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: var(--bg-ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 24px; height: 24px;
+  border: 2px solid var(--arsenal-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(.2,.9,.2,1), height 0.3s cubic-bezier(.2,.9,.2,1), background-color 0.3s;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 10px rgba(217, 173, 69, 0.5);
+}
+
+.custom-cursor.hover {
+  width: 50px; height: 50px;
+  background-color: rgba(217, 173, 69, 0.15);
+  border-color: rgba(217, 173, 69, 0.8);
+}
+
+.deck {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  position: relative;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+.slide-inner {
+  width: min(1420px, 100%);
+  margin: 0 auto;
+  padding: var(--pad);
+  position: relative;
+  z-index: 4;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+#particles-js {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.bg-layer::before,
+.bg-layer::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(140px);
+  opacity: 0.6;
+  animation: orbFloat 22s ease-in-out infinite alternate;
+}
+
+.bg-layer::before {
+  width: 600px;
+  height: 600px;
+  left: -150px;
+  top: -150px;
+  background: rgba(239, 1, 7, 0.35);
+}
+
+.bg-layer::after {
+  width: 550px;
+  height: 550px;
+  right: -100px;
+  bottom: -200px;
+  background: rgba(156, 130, 74, 0.28);
+  animation-delay: -11s;
+}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(0deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015)),
+    radial-gradient(rgba(255, 255, 255, 0.05) 0.7px, transparent 0.8px);
+  background-size: auto, 3px 3px;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(156, 130, 74, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 130, 74, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.hero-image {
+  position: absolute;
+  inset: -20px; /* Slight bleed for parallax */
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 11, 0.28) 0%, rgba(7, 9, 14, 0.8) 72%, rgba(7, 9, 14, 0.95) 100%),
+    linear-gradient(108deg, rgba(103, 8, 14, 0.72) 6%, rgba(19, 21, 36, 0.58) 44%, rgba(71, 23, 19, 0.54) 78%, rgba(156, 130, 74, 0.3) 100%),
+    url("Pics main/Render main.png") center/cover no-repeat;
+  transform: scale(1.05);
+  transition: transform 0.1s ease-out; /* Parallax smoothing */
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-gradient);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: gradientShift 14s ease-in-out infinite alternate;
+}
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 120;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.top-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ef0107, #ff5a42, #9c824a, #f0cf8b);
+  box-shadow: 0 0 20px rgba(239, 1, 7, 0.45);
+  transition: width 150ms linear;
+}
+
+.slide-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 12px;
+  z-index: 120;
+}
+
+.slide-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.15);
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), background 300ms ease, box-shadow 300ms ease;
+  position: relative;
+}
+
+.slide-dot.active {
+  transform: scale(1.4);
+  background: var(--arsenal-gold);
+  border-color: var(--arsenal-gold);
+  box-shadow: 0 0 16px rgba(217, 173, 69, 0.6);
+}
+
+.slide-dot .hint {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background: rgba(2, 9, 24, 0.95);
+  border: 1px solid rgba(214, 169, 68, 0.4);
+  padding: 6px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease, transform 250ms cubic-bezier(.2,.9,.2,1);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.slide-dot:hover .hint {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.deck-meta {
+  position: fixed;
+  left: 30px;
+  top: 30px;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(2, 8, 24, 0.7);
+  border: 1px solid rgba(189, 214, 255, 0.15);
+  padding: 10px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.logo-chip {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--brand-gradient);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+.deck-meta b {
+  font-family: var(--font-accent);
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.deck-counter {
+  position: fixed;
+  left: 30px;
+  bottom: 30px;
+  z-index: 130;
+  background: rgba(2, 8, 24, 0.7);
+  border: 1px solid rgba(189, 214, 255, 0.15);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.eyebrow {
+  font-family: var(--font-accent);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--arsenal-warm);
+  text-shadow: 0 0 10px rgba(240, 207, 139, 0.35);
+}
+
+.title-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7.5vw, 6.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.title-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.title-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.body-lg {
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.brand-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block; /* Helps with clipping */
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 4vw, 60px);
+  align-items: center;
+}
+
+.split.split-main-stage {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.cluster {
+  display: grid;
+  gap: 20px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat {
+  background: rgba(5, 24, 58, 0.58);
+  border: 1px solid rgba(239, 1, 7, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.stat:hover {
+  border-color: rgba(217, 173, 69, 0.5);
+}
+
+.stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--arsenal-gold);
+  line-height: 1.05;
+  transform: translateZ(20px);
+}
+
+.stat span {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateZ(10px);
+}
+
+.hero-marquee {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 1, 7, 0.3);
+  border-radius: 999px;
+  background: linear-gradient(95deg, rgba(40, 11, 20, 0.82), rgba(28, 22, 40, 0.58), rgba(66, 35, 27, 0.62));
+  height: 44px;
+  box-shadow: inset 0 0 24px rgba(239, 1, 7, 0.2), 0 16px 40px rgba(3, 11, 29, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.hero-marquee-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  white-space: nowrap;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff2e5;
+  padding-inline: 20px;
+  animation: marqueeMove 25s linear infinite;
+}
+
+.hero-marquee-track b {
+  color: #f0cf8b;
+  font-weight: 700;
+}
+
+.recommendation-badge {
+  width: fit-content;
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 173, 69, 0.62);
+  color: #ffe4a7;
+  background: linear-gradient(140deg, rgba(43, 29, 5, 0.85), rgba(84, 53, 6, 0.65));
+  box-shadow: 0 0 24px rgba(217, 173, 69, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.recommendation-badge::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.moment-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(239, 1, 7, 0.24);
+  background:
+    radial-gradient(circle at 92% 18%, rgba(239, 1, 7, 0.16), transparent 50%),
+    linear-gradient(150deg, rgba(40, 15, 30, 0.85), rgba(26, 19, 44, 0.65));
+  box-shadow: 0 14px 34px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+}
+
+.moment-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.moment-card .num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 0.9;
+  color: rgba(217, 173, 69, 0.95);
+  transform: translateZ(20px);
+}
+
+.moment-card h3 {
+  margin-top: 12px;
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  transform: translateZ(15px);
+}
+
+.moment-card p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  transform: translateZ(10px);
+}
+
+.glass-card {
+  background: linear-gradient(155deg, rgba(10, 33, 75, 0.8), rgba(5, 22, 52, 0.65));
+  border: 1px solid rgba(189, 214, 255, 0.15);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 2.5vw, 30px);
+  box-shadow: 0 24px 52px rgba(2, 8, 22, 0.45);
+  backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+}
+
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kicker {
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  color: var(--arsenal-warm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  transform: translateZ(10px);
+}
+
+.tile-title {
+  font-family: var(--font-accent);
+  letter-spacing: 0.03em;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  transform: translateZ(20px);
+}
+
+.tile-text {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 1rem;
+  transform: translateZ(15px);
+}
+
+.image-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(214, 169, 68, 0.5);
+  background: rgba(6, 19, 45, 0.8);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(.2,.9,.2,1);
+}
+
+.image-wrap:hover img {
+  transform: scale(1.05);
+}
+
+.image-wrap.landscape-main {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 420px;
+  margin-left: auto;
+}
+
+.image-wrap.landscape-main img {
+  object-fit: contain;
+  background: linear-gradient(160deg, rgba(8, 27, 64, 0.95), rgba(5, 21, 49, 0.98));
+}
+
+.image-wrap.landscape-main::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 26px;
+  border: 1px solid rgba(217, 173, 69, 0.5);
+  pointer-events: none;
+  box-shadow: inset 0 0 30px rgba(217, 173, 69, 0.1);
+}
+
+.image-wrap.option-small {
+  max-width: 560px;
+  height: min(48vh, 460px);
+  margin-inline: auto;
+  filter: saturate(0.8) brightness(0.95);
+  transform: scale(0.95);
+}
+
+.image-wrap.option-small img {
+  object-fit: contain;
+  background: linear-gradient(160deg, rgba(8, 27, 64, 0.95), rgba(5, 21, 49, 0.98));
+}
+
+.image-wrap.option-small::after {
+  content: "Detail View";
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(3, 13, 32, 0.85);
+  border: 1px solid rgba(237, 244, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: rgba(237, 244, 255, 0.9);
+  backdrop-filter: blur(5px);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.compare-card {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: 24px;
+  background: rgba(9, 31, 70, 0.6);
+  backdrop-filter: blur(12px);
+  transform-style: preserve-3d;
+}
+
+.compare-card.bad {
+  border-color: rgba(255, 121, 121, 0.4);
+  background: linear-gradient(170deg, rgba(68, 21, 28, 0.45), rgba(40, 19, 36, 0.3));
+}
+
+.compare-card.good {
+  border-color: rgba(240, 207, 139, 0.45);
+  background: linear-gradient(170deg, rgba(58, 34, 19, 0.5), rgba(35, 25, 59, 0.4));
+  box-shadow: 0 10px 30px rgba(239, 1, 7, 0.14);
+}
+
+.compare-card h3 {
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  transform: translateZ(15px);
+}
+
+.compare-card ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  transform: translateZ(10px);
+}
+
+.compare-card li {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 20px;
+}
+
+.compare-card li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  position: absolute;
+  left: 0;
+  top: 10px;
+  background: rgba(237, 244, 255, 0.6);
+}
+
+.image-tag {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(2, 9, 24, 0.9);
+  border: 1px solid rgba(217, 173, 69, 0.5);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transform: translateZ(30px);
+}
+
+.feature-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 1.02rem;
+}
+
+.feature-list li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--arsenal-warm), var(--arsenal-gold));
+  position: absolute;
+  left: 0;
+  top: 8px;
+  box-shadow: 0 0 8px rgba(240, 207, 139, 0.45);
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.journey-step {
+  position: relative;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+}
+
+.journey-step .num {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  background: rgba(217, 173, 69, 0.25);
+  border: 1px solid rgba(217, 173, 69, 0.6);
+  color: #ffe5ab;
+  margin-bottom: 16px;
+  transform: translateZ(15px);
+  box-shadow: 0 4px 12px rgba(217, 173, 69, 0.2);
+}
+
+.timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  align-items: start;
+  background: rgba(9, 29, 66, 0.65);
+  border: 1px solid rgba(189, 214, 255, 0.15);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+}
+
+.timeline-year {
+  font-family: var(--font-accent);
+  color: var(--arsenal-gold);
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transform: translateZ(10px);
+}
+
+.timeline-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 1rem;
+  transform: translateZ(5px);
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.scope-item {
+  background: rgba(9, 31, 70, 0.65);
+  border: 1px solid rgba(189, 214, 255, 0.15);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+}
+
+.scope-item b {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: #fff;
+  transform: translateZ(10px);
+}
+
+.scope-item p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  transform: translateZ(5px);
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.phase-card {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  transform-style: preserve-3d;
+}
+
+.phase-card b {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--arsenal-gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  transform: translateZ(10px);
+}
+
+.phase-card p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  transform: translateZ(5px);
+}
+
+.cta {
+  text-align: center;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: clamp(30px, 4vw, 50px);
+  border-radius: 30px;
+  border: 1px solid rgba(217, 173, 69, 0.5);
+  background:
+    radial-gradient(circle at 50% -30%, rgba(217, 173, 69, 0.25), transparent 50%),
+    linear-gradient(165deg, rgba(8, 28, 64, 0.9), rgba(7, 24, 55, 0.8));
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+}
+
+.cta-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cta-cell {
+  border: 1px solid rgba(189, 214, 255, 0.2);
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(11, 34, 76, 0.6);
+  transform-style: preserve-3d;
+}
+
+.cta-cell .label {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  transform: translateZ(5px);
+}
+
+.cta-cell .value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 8px;
+  color: #fff;
+  transform: translateZ(10px);
+}
+
+/* Visibility classes for GSAP to handle */
+.reveal {
+  visibility: hidden;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(30px, -20px) scale(1.1); }
+  60% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes marqueeMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes gradientShift {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.7; }
+}
+
+@media (max-width: 1300px) {
+  .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1050px) {
+  body { overflow: auto; }
+  .slide-nav { display: none; }
+  .split, .journey, .cards-3, .signature-grid, .compare-grid, .scope-grid, .stat-grid, .cta-grid {
+    grid-template-columns: 1fr;
+  }
+  .phase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+  .image-wrap.landscape-main { min-height: 280px; margin-left: 0; }
+  .image-wrap.option-small { max-width: 100%; height: auto; min-height: 260px; filter: none; transform: none; }
+  .deck { scroll-snap-type: y proximity; }
+}
+
+@media (max-width: 700px) {
+  .deck-meta, .deck-counter { left: 16px; }
+  .deck-counter { bottom: 16px; }
+  .top-progress { height: 3px; }
+  .phase { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="custom-cursor" id="customCursor"></div>
+<div class="top-progress"><span id="progress"></span></div>
+
+<div class="deck-meta" style="align-items: center;">
+  <img src="dvi logos/trdyfvj.png" alt="DVI Logo" style="height: 84px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); margin: -20px 0 -20px -18px;">
+  <span style="width: 1px; height: 18px; background: rgba(255,255,255,0.3); margin: 0 12px 0 0;"></span>
+  <b>DVI x Arsenal | The TOUR Pitch</b>
+</div>
+
+<div class="deck-counter"><span id="counter">01</span> / 12</div>
+
+<aside class="slide-nav" id="slideNav">
+  <button class="slide-dot active" data-slide="0"><span class="hint">Cover</span></button>
+  <button class="slide-dot" data-slide="1"><span class="hint">Context</span></button>
+  <button class="slide-dot" data-slide="2"><span class="hint">North Star</span></button>
+  <button class="slide-dot" data-slide="3"><span class="hint">Journey</span></button>
+  <button class="slide-dot" data-slide="4"><span class="hint">Recommendation</span></button>
+  <button class="slide-dot" data-slide="5"><span class="hint">Main Render</span></button>
+  <button class="slide-dot" data-slide="6"><span class="hint">Alt View</span></button>
+  <button class="slide-dot" data-slide="7"><span class="hint">Flags</span></button>
+  <button class="slide-dot" data-slide="8"><span class="hint">Pool View</span></button>
+  <button class="slide-dot" data-slide="9"><span class="hint">DVI Standard</span></button>
+  <button class="slide-dot" data-slide="10"><span class="hint">Production</span></button>
+  <button class="slide-dot" data-slide="11"><span class="hint">Close</span></button>
+</aside>
+
+<main class="deck" id="deck">
+  <!-- Slide 1 -->
+  <section class="slide">
+    <div class="hero-image"></div>
+    <canvas id="particles-js"></canvas>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="cluster">
+        <p class="eyebrow reveal">Premium Experience Proposal 2026</p>
+        <h1 class="title-xl reveal delay-1">THE TOUR<br><span class="brand-text">Arsenal Flagship Experience</span></h1>
+        <p class="body-lg reveal delay-2" style="max-width: 780px;">
+          We propose a premium, broadcast-ready Arsenal experience that fuses elite club prestige, fan immersion, and precise live production into one unforgettable tour statement.
+        </p>
+        <div class="stat-grid reveal delay-3" style="max-width: 880px;">
+          <div class="stat" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+            <b class="stat-num" data-target="1886">0</b><span>Legacy foundation</span>
+          </div>
+          <div class="stat" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+            <b class="stat-num" data-target="1">0</b><span>Global club icon</span>
+          </div>
+          <div class="stat" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+            <b class="stat-num" data-target="360">0</b><span>Production ownership</span>
+          </div>
+        </div>
+        <div class="hero-marquee reveal delay-4" style="max-width: 1020px;">
+          <div class="hero-marquee-track">
+            <span>Club Prestige</span><b>+</b>
+            <span>Fan Immersion</span><b>+</b>
+            <span>Broadcast Authority</span><b>+</b>
+            <span>Hospitality Drama</span><b>+</b>
+            <span>Execution Certainty</span><b>+</b>
+            <span>Club Prestige</span><b>+</b>
+            <span>Fan Immersion</span><b>+</b>
+            <span>Broadcast Authority</span><b>+</b>
+            <span>Hospitality Drama</span><b>+</b>
+            <span>Execution Certainty</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="split">
+        <div class="cluster">
+          <p class="eyebrow reveal">Strategic Context</p>
+          <h2 class="title-lg reveal delay-1">Why This Tour Moment Must Feel <span class="brand-text">World-Class</span></h2>
+          <p class="body reveal delay-2">
+            This is more than an event setup. It is a global brand statement where Arsenal's identity is translated into an elevated live environment that guests feel instantly.
+          </p>
+          <ul class="feature-list reveal delay-3">
+            <li>Create a premium physical and visual language that honors the Arsenal name.</li>
+            <li>Build an atmosphere that serves the room experience and the camera equally well.</li>
+            <li>Deliver a format that partners, media, and guests can amplify immediately.</li>
+          </ul>
+        </div>
+        <div class="cluster reveal delay-2">
+          <div class="image-wrap option-small" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-perspective="1000">
+            <span class="image-tag">Tour Identity Poster</span>
+            <img src="Pics main/The TOUR Poster.jpeg" alt="The TOUR poster concept direction">
+          </div>
+          <div class="timeline">
+            <article class="timeline-item" data-tilt data-tilt-max="5" data-tilt-speed="400">
+              <div class="timeline-year">1886</div>
+              <div class="timeline-text">The Arsenal story begins, building one of football's most recognized global identities.</div>
+            </article>
+            <article class="timeline-item" data-tilt data-tilt-max="5" data-tilt-speed="400">
+              <div class="timeline-year">Today</div>
+              <div class="timeline-text">A worldwide fan community expects immersive, top-tier live experiences around the badge.</div>
+            </article>
+            <article class="timeline-item" data-tilt data-tilt-max="5" data-tilt-speed="400">
+              <div class="timeline-year">The TOUR</div>
+              <div class="timeline-text">A flagship activation where architecture, media, and fan energy align into one signature moment.</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="cluster" style="max-width: 1160px; margin: 0 auto;">
+        <p class="eyebrow reveal">Creative North Star</p>
+        <h2 class="title-lg reveal delay-1" style="text-align:center;">One Club. One Atmosphere.<br><span class="brand-text">One Signature Look.</span></h2>
+        <p class="body-lg reveal delay-2" style="text-align:center; max-width: 920px; margin: 0 auto;">
+          The design language combines Arsenal red authority, deep cinematic contrast, and refined gold accents to deliver an upscale sporting spectacle.
+        </p>
+        <div class="cards-3 reveal delay-3">
+          <article class="glass-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.25">
+            <p class="kicker">Pillar 01</p>
+            <h3 class="tile-title">Global Prestige</h3>
+            <p class="tile-text">A visual system that reflects the stature of a globally followed club brand.</p>
+          </article>
+          <article class="glass-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.25">
+            <p class="kicker">Pillar 02</p>
+            <h3 class="tile-title">Fan Immersion</h3>
+            <p class="tile-text">Spatial storytelling that keeps guests emotionally connected from first arrival to final moment.</p>
+          </article>
+          <article class="glass-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.25">
+            <p class="kicker">Pillar 03</p>
+            <h3 class="tile-title">Broadcast Quality</h3>
+            <p class="tile-text">Camera-first framing, lighting discipline, and content rhythm designed for premium coverage.</p>
+          </article>
+        </div>
+        <div class="signature-grid reveal delay-4">
+          <article class="moment-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+            <div class="num">01</div>
+            <h3>Tunnel Arrival Pulse</h3>
+            <p>Guests enter through controlled light, anthem cues, and visual branding that immediately set tone.</p>
+          </article>
+          <article class="moment-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+            <div class="num">02</div>
+            <h3>Banner Rise Ceremony</h3>
+            <p>A dramatic reveal beat designed for crowd reaction, partner attention, and instant social capture.</p>
+          </article>
+          <article class="moment-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+            <div class="num">03</div>
+            <h3>Final Anthem Drop</h3>
+            <p>Music, light, and content converge into a closing sequence that feels celebratory and premium.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Fan and Guest Experience</p>
+      <h2 class="title-lg reveal delay-1" style="margin: 12px 0 24px;">From Arrival To Main Event: <span class="brand-text">One Seamless Journey</span></h2>
+      <div class="journey reveal delay-2">
+        <article class="journey-step" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+          <div class="num">01</div>
+          <h3 class="tile-title">Arrival Impact</h3>
+          <p class="tile-text">Brand-forward entry moments establish excitement and premium expectations immediately.</p>
+        </article>
+        <article class="journey-step" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+          <div class="num">02</div>
+          <h3 class="tile-title">Hospitality Flow</h3>
+          <p class="tile-text">Comfort, visibility, and wayfinding are planned to keep movement easy and elegant.</p>
+        </article>
+        <article class="journey-step" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+          <div class="num">03</div>
+          <h3 class="tile-title">Main Show</h3>
+          <p class="tile-text">The central stage architecture supports speeches, reveals, and high-energy fan moments.</p>
+        </article>
+        <article class="journey-step" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2">
+          <div class="num">04</div>
+          <h3 class="tile-title">Media Amplification</h3>
+          <p class="tile-text">Broadcast-ready frames and social cutdowns extend impact far beyond the venue.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="cluster" style="max-width: 920px; margin: 0 auto; text-align: center;">
+        <p class="eyebrow reveal">Main Recommendation</p>
+        <div class="recommendation-badge reveal delay-1" style="margin: 0 auto;">Primary Bid-Winning Direction</div>
+        <h2 class="title-lg reveal delay-1">The TOUR Grandstand Arena</h2>
+        <p class="body-lg reveal delay-2">
+          This concept is our lead recommendation because it balances visual authority, guest experience flow, and low-risk technical execution for show night.
+        </p>
+        <ul class="feature-list reveal delay-3" style="text-align: left; max-width: 820px; margin: 18px auto 0;">
+          <li>A commanding hero LED backdrop anchors every major program beat and reveal cue.</li>
+          <li>Red-gold grading keeps the atmosphere unmistakably Arsenal while maintaining elegance.</li>
+          <li>Stage geometry is camera-led for speeches, announcements, and premium photo moments.</li>
+          <li>Clear center-axis planning protects sightlines and keeps transitions efficient.</li>
+        </ul>
+        <div class="glass-card reveal delay-4" data-tilt data-tilt-max="5" data-tilt-speed="400" style="text-align: left; margin-top: 10px;">
+          <p class="kicker">Recommended Stage Layout</p>
+          <div class="scope-grid">
+            <article class="scope-item">
+              <b>Center Hero Wall</b>
+              <p>Primary LED canvas for Arsenal identity sequences, hero content, and key announcements.</p>
+            </article>
+            <article class="scope-item">
+              <b>Side Banner Runs</b>
+              <p>Support display zones that improve audience visibility and broaden visual immersion.</p>
+            </article>
+            <article class="scope-item">
+              <b>Performance Axis</b>
+              <p>Strong center-line flow for arrivals, handovers, reactions, and broadcast framing.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner" style="max-width: 1500px;">
+      <div class="image-wrap landscape-main reveal delay-1" data-tilt data-tilt-max="2" data-tilt-speed="600" data-tilt-perspective="1400" style="width: 100%; height: 80vh; margin: 0 auto;">
+        <span class="image-tag">Main Recommendation Render</span>
+        <img src="Pics main/Render main.png" alt="Arsenal The TOUR main recommendation stage render">
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="split">
+        <div class="image-wrap option-small reveal delay-1" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-perspective="1000">
+          <span class="image-tag">Alternative View</span>
+          <img src="Pics main/Arsenal Render 002.png" alt="Arsenal The TOUR alternative render angle">
+        </div>
+        <div class="cluster">
+          <p class="eyebrow reveal">Alternative Perspective</p>
+          <h2 class="title-md reveal delay-1">Venue Depth and Sightline Validation</h2>
+          <p class="body reveal delay-2">
+            This view confirms how the same scenic architecture performs from a broader guest angle, maintaining presence without compromising flow.
+          </p>
+          <div class="scope-grid reveal delay-3">
+            <article class="scope-item" data-tilt data-tilt-max="8" data-tilt-speed="400">
+              <b>Sightline Confidence</b>
+              <p>Audience rows maintain strong visibility to key focus points and central cues.</p>
+            </article>
+            <article class="scope-item" data-tilt data-tilt-max="8" data-tilt-speed="400">
+              <b>Camera Framing</b>
+              <p>Wide and medium camera shots retain depth, symmetry, and clear brand framing.</p>
+            </article>
+            <article class="scope-item" data-tilt data-tilt-max="8" data-tilt-speed="400">
+              <b>Operational Clarity</b>
+              <p>Technical zones and guest pathways remain practical for seamless show control.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner" style="max-width: 1500px;">
+      <div class="image-wrap landscape-main reveal delay-1" data-tilt data-tilt-max="2" data-tilt-speed="600" data-tilt-perspective="1400" style="width: 100%; height: 80vh; margin: 0 auto;">
+        <span class="image-tag">Flags Detail</span>
+        <img src="Pics main/Arsenal Render Flags.png" alt="Arsenal The TOUR flags integration render">
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="split">
+        <div class="cluster">
+          <p class="eyebrow reveal">Pool and Resort Integration</p>
+          <h2 class="title-md reveal delay-1">Lifestyle Activation Around The Main Stage</h2>
+          <p class="body reveal delay-2">
+            The layout extends beyond the primary stage into a premium destination mood, creating a complete fan-and-guest environment.
+          </p>
+          <ul class="feature-list reveal delay-3">
+            <li>Poolside lines and scenic lighting support a luxury event atmosphere.</li>
+            <li>Hospitality and photo moments are integrated without disrupting core show operations.</li>
+            <li>The environment stays coherent with The TOUR visual identity end-to-end.</li>
+          </ul>
+        </div>
+        <div class="image-wrap option-small reveal delay-2" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-perspective="1000">
+          <span class="image-tag">Pool Integration View</span>
+          <img src="Pics main/Arsenal Render Swiming Pool.png" alt="Arsenal The TOUR pool and resort integration render">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Execution Certainty</p>
+      <h2 class="title-lg reveal delay-1" style="margin: 12px 0 24px;">The DVI <span class="brand-text">Execution Standard</span></h2>
+      <div class="compare-grid reveal delay-2">
+        <article class="compare-card bad" data-tilt data-tilt-max="5" data-tilt-speed="400">
+          <h3>Typical Event Delivery</h3>
+          <ul>
+            <li>Disconnected visual output between on-site guests and media-facing camera views.</li>
+            <li>Generic scenic design with limited brand storytelling depth.</li>
+            <li>Fragmented technical ownership that increases on-site risk.</li>
+          </ul>
+        </article>
+        <article class="compare-card good" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+          <h3>DVI Flagship Delivery</h3>
+          <ul>
+            <li>One unified visual and technical system for room impact and broadcast excellence.</li>
+            <li>Bespoke architecture tailored to Arsenal identity and fan culture.</li>
+            <li>End-to-end production command through one accountable team.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="split">
+        <div class="cluster">
+          <p class="eyebrow reveal">Production Coverage</p>
+          <h2 class="title-lg reveal delay-1">Full Execution Scope By DVI</h2>
+          <p class="body reveal delay-2">
+            We own the complete production chain so quality is consistent, accountability is clear, and show-day operations stay calm and controlled.
+          </p>
+          <ul class="feature-list reveal delay-3">
+            <li>Scenic engineering, fabrication, branding finishes, and set installation.</li>
+            <li>LED systems, content servers, routing, and show control playback.</li>
+            <li>Lighting design, cueing, and operator stack for cinematic transitions.</li>
+            <li>FOH audio, stage monitoring, speech reinforcement, and records.</li>
+            <li>Technical rehearsals, show calling, and command-center coordination.</li>
+          </ul>
+        </div>
+        <div class="scope-grid reveal delay-2">
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>Scenic</b><p>Main set architecture, premium finishes, stairs, railings, and safety detailing.</p></article>
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>LED</b><p>Hero walls, support displays, processing chain, and show-time routing reliability.</p></article>
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>Audio</b><p>System tuning for intelligibility, impact, and balanced energy across guest zones.</p></article>
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>Lighting</b><p>Architectural wash, profiles, effects, and timing precision for hero moments.</p></article>
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>Content</b><p>Motion branding, transition loops, social-ready sequences, and cue packages.</p></article>
+          <article class="scope-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><b>Crew</b><p>Show director, TD, PM, operators, rigging, and backstage run-of-show control.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <div class="bg-layer"></div>
+    <div class="bg-noise"></div>
+    <div class="slide-inner">
+      <div class="cta reveal">
+        <p class="eyebrow">Closing Statement</p>
+        <h2 class="title-lg" style="margin: 12px 0 16px;">Let's Build A Signature<br><span class="brand-text">Arsenal TOUR Experience</span></h2>
+        <p class="body-lg" style="max-width: 820px; margin: 0 auto;">
+          We are ready to move from concept to execution and deliver a flagship live experience that matches the Arsenal standard in every frame.
+        </p>
+        <div class="cta-grid">
+          <div class="cta-cell" data-tilt data-tilt-max="10" data-tilt-speed="400">
+            <div class="label">Presented By</div>
+            <div class="value" style="display: flex; align-items: center; justify-content: center;">
+              <img src="dvi logos/trdyfvj.png" alt="DVI Logo" style="height: 120px; margin: -28px 0; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">
+            </div>
+          </div>
+          <div class="cta-cell" data-tilt data-tilt-max="10" data-tilt-speed="400">
+            <div class="label">For</div>
+            <div class="value">Arsenal Stakeholders</div>
+          </div>
+          <div class="cta-cell" data-tilt data-tilt-max="10" data-tilt-speed="400">
+            <div class="label">Program</div>
+            <div class="value">The TOUR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+<script>
+(function () {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Custom Cursor
+  const cursor = document.getElementById("customCursor");
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = `${mouseX}px`;
+    cursor.style.top = `${mouseY}px`;
+  });
+
+  document.querySelectorAll("button, a, .slide-dot, .glass-card, .image-wrap, .moment-card, .stat, .compare-card, .journey-step, .scope-item, .phase-card, .cta-cell").forEach(el => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
+  });
+
+  // Parallax Hero Image mapping
+  const heroImage = document.querySelector(".hero-image");
+  if(heroImage) {
+    document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 40;
+      const y = (window.innerHeight / 2 - e.clientY) / 40;
+      heroImage.style.transform = `scale(1.05) translate(${x}px, ${y}px)`;
+    });
+  }
+
+  // Simple Canvas Particles
+  const canvas = document.getElementById("particles-js");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+    const numberOfParticles = 50;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.color = Math.random() > 0.5 ? "239, 1, 7" : "240, 207, 139";
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.size > 0.2) this.size -= 0.005;
+        
+        if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      for (let i = 0; i < numberOfParticles; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+        particlesArray[i].draw();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    init();
+    animateParticles();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  }
+
+  // GSAP Animations
+  const slides = gsap.utils.toArray(".slide");
+  
+  slides.forEach((slide, i) => {
+    const reveals = slide.querySelectorAll(".reveal");
+    
+    // Set initial state
+    gsap.set(reveals, { autoAlpha: 0, y: 40 });
+
+    ScrollTrigger.create({
+      trigger: slide,
+      scroller: ".deck",
+      start: "top 60%",
+      onEnter: () => {
+        gsap.to(reveals, {
+          duration: 1,
+          autoAlpha: 1,
+          y: 0,
+          stagger: 0.15,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+        
+        // Trigger counter animation if stats exist on this slide
+        const stats = slide.querySelectorAll(".stat-num");
+        if(stats.length > 0) {
+          stats.forEach(stat => {
+            const target = parseInt(stat.getAttribute("data-target"));
+            gsap.to({ val: 0 }, {
+              val: target,
+              duration: 2,
+              ease: "power2.out",
+              onUpdate: function() {
+                stat.innerText = Math.floor(this.targets()[0].val);
+              }
+            });
+          });
+        }
+      },
+      onLeaveBack: () => {
+        gsap.set(reveals, { autoAlpha: 0, y: 40 });
+      }
+    });
+  });
+
+  // VanillaTilt is auto-initialized on elements with data-tilt.
+  // But since the scroller is a div (.deck), we might need to manually bind or just let the default observer work.
+  // Vanilla-tilt handles mutation observer by default.
+
+  // Slide Navigation Logic
+  const deck = document.getElementById("deck");
+  const slideElements = Array.from(document.querySelectorAll(".slide"));
+  const dots = Array.from(document.querySelectorAll(".slide-dot"));
+  const progress = document.getElementById("progress");
+  const counter = document.getElementById("counter");
+
+  function currentSlideIndex() {
+    let closest = 0;
+    let smallest = Number.POSITIVE_INFINITY;
+    slideElements.forEach((slide, index) => {
+      const dist = Math.abs(slide.getBoundingClientRect().top);
+      if (dist < smallest) {
+        smallest = dist;
+        closest = index;
+      }
+    });
+    return closest;
+  }
+
+  function updateUI() {
+    const idx = currentSlideIndex();
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+    counter.textContent = String(idx + 1).padStart(2, "0");
+    const ratio = slideElements.length > 1 ? (idx / (slideElements.length - 1)) * 100 : 0;
+    progress.style.width = ratio + "%";
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.slide);
+      if (!Number.isNaN(idx) && slideElements[idx]) {
+        slideElements[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const idx = currentSlideIndex();
+    if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+      event.preventDefault();
+      if (idx < slideElements.length - 1) {
+        slideElements[idx + 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    if (event.key === "ArrowUp" || event.key === "PageUp") {
+      event.preventDefault();
+      if (idx > 0) {
+        slideElements[idx - 1].scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      slideElements[0].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      slideElements[slideElements.length - 1].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  deck.addEventListener("scroll", updateUI, { passive: true });
+  updateUI();
+
+})();
+</script>
+</body>
+</html>
+
